@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anniversary</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ff9aa2, #ffdac1, #ffe7b3);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #4b2e2e;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 550px;
+        padding: 35px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        color: #b43757;
+    }
+
+    .slideshow {
+        width: 100%;
+        height: 250px;
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .slideshow img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: none;
+    }
+
+    .countdown {
+        margin-top: 20px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #7a2a2a;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0px 5px 15px rgba(255, 0, 0, 0.2);
+        transition: 0.2s;
+    }
+    .btn:hover {
+        transform: scale(1.06);
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: fall 3s linear infinite;
+        opacity: 0.75;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-40px) rotate(0deg); }
+        100% { transform: translateY(120vh) rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 Happy Anniversary 💖</h1>
+
+    <!-- SLIDESHOW FOTO -->
+    <div class="slideshow" id="slideshow">
+        <!-- GANTI FOTO KAMU DI SINI -->
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+    </div>
+
+    <p>Terima kasih sudah selalu ada untukku. Kamu adalah rumahku. 💕</p>
+
+    <div class="countdown" id="countdownBox">Menghitung waktu...</div>
+
+    <!-- MUSIK -->
+    <!-- Ganti file musik.mp3 dengan musik kamu -->
+    <audio id="music" src="musik.mp3"></audio>
+
+    <button class="btn" onclick="surprise()">🎁 Buka Kejutan</button>
+</div>
+
+<script>
+/* ----------------------
+   1. SLIDESHOW FOTO
+------------------------- */
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slideshow img");
+
+function showSlides() {
+    slides.forEach(s => s.style.display = "none");
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].style.display = "block";
+}
+showSlides();
+setInterval(showSlides, 3000);
+
+
+/* ----------------------
+   2. MUSIK ROMANTIS
+------------------------- */
+function playMusic() {
+    const music = document.getElementById("music");
+    music.volume = 0.7;
+    music.play();
+}
+
+
+/* ----------------------
+   3. COUNTDOWN
+------------------------- */
+let anniversaryDate = "2026-01-01"; // ← ubah tanggal kalian
+
+function updateCountdown() {
+    const now = new Date();
+    const target = new Date(anniversaryDate + "T00:00:00");
+    const diff = target - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdownBox").innerHTML =
+            "Hari ini Anniversary kita! 🎉💕";
+        return;
+    }
+
+    let d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    let h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    let m = Math.floor((diff / (1000 * 60)) % 60);
+    let s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdownBox").innerHTML =
+        `${d} hari : ${h} jam : ${m} menit : ${s} detik`;
+}
+setInterval(updateCountdown, 1000);
+
+
+/* ----------------------
+   4. TOMBOL KEJUTAN + CONFETTI
+------------------------- */
+function surprise() {
+    playMusic();
+    makeConfetti();
+    alert("💖 Kejutan! Aku sayang kamu lebih dari yang kamu kira. 💖");
+}
+
+function makeConfetti() {
+    for (let i = 0; i < 60; i++) {
+        const dot = document.createElement("div");
+        dot.classList.add("confetti");
+        dot.style.left = Math.random() * 100 + "vw";
+        dot.style.background = ["#ff6b6b", "#ff9aa2", "#ffd166", "#ffffff"][Math.floor(Math.random()*4)];
+        dot.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(dot);
+
+        setTimeout(() => dot.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
